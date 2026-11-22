@@ -48,7 +48,7 @@ def main():
         return
 
     if args.ultrasound or args.all or args.cv:
-        run_ultrasound(run_cv=args.cv, n_folds=args.folds)
+        run_ultrasound(run_cv=(args.cv or args.all), n_folds=args.folds)
 
     if args.multi_cohort or args.all:
         run_multi_cohort()

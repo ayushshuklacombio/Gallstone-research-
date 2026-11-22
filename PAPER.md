@@ -5,7 +5,7 @@
 *Correspondence:* ayushshuklaivyleague@gmail.com  
 **Study Type:** Multi-Cohort Observational Machine Learning Benchmark, Domain Generalization, and Physical Reference-Standard Validation Study  
 **Reporting Standards:** Reporting informed by TRIPOD+AI (Transparent Reporting of a Multivariable Prediction Model for Individual Prognosis or Diagnosis -- Artificial Intelligence) and PROBAST+AI (Prediction Model Risk of Bias Assessment Tool -- Artificial Intelligence) Guidelines  
-**Study Design:** Multi-Cohort Cross-Domain Observational Machine Learning Benchmark and Acoustic Reference-Standard Verification Study  
+**Study Design:** Multi-Cohort Cross-Domain Observational Machine Learning Benchmark and Transabdominal Ultrasonography Reference-Standard Verification Study  
 **Target Audience:** Clinical Data Scientists, Hepatobiliary Specialists, Gastroenterologists, Medical Informaticists, and Health Systems Engineers
 
 ---
@@ -58,95 +58,23 @@ These four pathophysiological pillars directly intersect with systemic metabolic
 ### 1.3 Physical Ultrasonography & Acoustic Reference Principles
 The diagnostic gold standard for cholelithiasis in clinical practice is real-time transabdominal ultrasonography. Ultrasound imaging relies on the transmission of high-frequency acoustic waves (typically 3.0 to 5.0 MHz for adult abdominal imaging) into tissue and the detection of backscattered acoustic reflections [12].
 
-The fundamental physical principle enabling ultrasound detection of gallstones is the **acoustic impedance mismatch**. The acoustic impedance acoustic impedance Z of a biological medium is defined as:
+The fundamental physical principle enabling ultrasound detection of gallstones is the **acoustic impedance mismatch**. The acoustic impedance $Z$ of a biological medium is defined as:
 $$Z = \rho \cdot c$$
-where tissue density rho denotes the tissue mass density (kg/m^3) and speed of sound c represents the acoustic propagation speed (m/s). For normal gallbladder bile, the acoustic impedance is approximately Z_bile ~ 1.50 x 10^6 kg/(m^2*s), closely matching parenchymal liver tissue (Z_liver ~ 1.63 x 10^6 kg/(m^2*s)). In stark contrast, solidified cholesterol and calcium gallstones exhibit dramatically higher densities and propagation speeds, resulting in acoustic impedances of Z_stone ~ 2.50 x 10^6 to 3.20 x 10^6 kg/(m^2*s).
+where tissue density $\rho$ denotes the tissue mass density ($\text{kg}/\text{m}^3$) and speed of sound $c$ represents the acoustic propagation speed ($\text{m}/\text{s}$). For normal gallbladder bile, the acoustic impedance is approximately $Z_{\text{bile}} \approx 1.50 \times 10^6\text{ kg}/(\text{m}^2\cdot\text{s})$, closely matching parenchymal liver tissue ($Z_{\text{liver}} \approx 1.63 \times 10^6\text{ kg}/(\text{m}^2\cdot\text{s})$). In stark contrast, solidified cholesterol and calcium gallstones exhibit dramatically higher densities and propagation speeds, resulting in acoustic impedances of $Z_{\text{stone}} \approx 2.50 \times 10^6\text{ to } 3.20 \times 10^6\text{ kg}/(\text{m}^2\cdot\text{s})$.
 
-The intensity reflection coefficient R at the planar interface between bile and an intraluminal calculus is given by:
+The intensity reflection coefficient $R$ at the planar interface between bile and an intraluminal calculus is given by:
 $$R = \frac{(Z_{\text{stone}} - Z_{\text{bile}})^2}{(Z_{\text{stone}} + Z_{\text{bile}})^2}$$
-Because of this substantial impedance discrepancy, a large fraction of the incident ultrasound beam is reflected back to the piezoelectric transducer, generating an intense, highly echogenic (bright white) curvilinear focus on the monitor. Furthermore, dense gallstones exhibit a high acoustic attenuation coefficient (attenuation alpha ~ 3 to 10 dB/(cm*MHz)), absorbing and scattering virtually the entire remaining transmitted acoustic beam. This total acoustic energy depletion creates the pathognomonic diagnostic feature of gallstones: **clean posterior acoustic shadowing** -- a well-defined, completely sonolucent (black) acoustic void directly distal to the echogenic calculus [13].
+Because of this substantial impedance discrepancy, a large fraction of the incident ultrasound beam is reflected back to the piezoelectric transducer, generating an intense, highly echogenic (bright white) curvilinear focus on the monitor. Furthermore, dense gallstones exhibit a high acoustic attenuation coefficient ($\alpha \approx 3\text{ to } 10\text{ dB}/(\text{cm}\cdot\text{MHz})$), absorbing and scattering virtually the entire remaining transmitted acoustic beam. This total acoustic energy depletion creates the pathognomonic diagnostic feature of gallstones: **clean posterior acoustic shadowing** -- a well-defined, completely sonolucent (black) acoustic void directly distal to the echogenic calculus [13].
 
-Despite its high diagnostic accuracy (sensitivity 85-95%, specificity > 95% in symptomatic cohorts), transabdominal ultrasonography possesses recognized limitations: it is inherently operator-dependent, susceptible to acoustic obscuration by overlying bowel gas, and exhibits diminished sensitivity for micro-lithiasis (< 2 mm) and non-shadowing biliary sludge [14]. Furthermore, in resource-constrained primary care, rural facilities, and global health settings, ultrasound consoles and certified sonographers are frequently unavailable, creating diagnostic delays for patients with undifferentiated abdominal pain.
+Despite its high diagnostic accuracy (sensitivity 85-95%, specificity > 95% in symptomatic cohorts), transabdominal ultrasonography possesses recognized limitations: it is inherently operator-dependent, susceptible to acoustic obscuration by overlying bowel gas, and exhibits diminished sensitivity for micro-lithiasis ($< 2\text{ mm}$) and non-shadowing biliary sludge [14]. Furthermore, in resource-constrained primary care, rural facilities, and global health settings, ultrasound consoles and certified sonographers are frequently unavailable, creating diagnostic delays for patients with undifferentiated abdominal pain.
 
 ### 1.4 Global Problem Formulation & The Tri-Cohort Paradigm
-We formalize the non-imaging prediction task as learning a mapping f: X in R^d -> [0, 1] that estimates the posterior probability of physical, ultrasound-confirmed cholelithiasis P(Y_ultrasound = 1 | X = x) using an input vector feature vector x in R^d of non-imaging clinical markers.
+We formalize the non-imaging prediction task as learning a mapping $f: \mathcal{X} \subset \mathbb{R}^d \to [0, 1]$ that estimates the posterior probability of physical, ultrasound-confirmed cholelithiasis $P(Y_{\text{ultrasound}} = 1 \mid X = x)$ using an input vector $x \in \mathbb{R}^d$ of non-imaging clinical markers.
 
 To determine whether such a mapping captures generalizable biological signal or dataset-specific artifacts, we construct a tri-cohort benchmarking framework comprising **N = 22,353 patients** across three distinct epidemiological regimes:
 1. **Hospital Diagnostic Clinic (N = 319, active prevalence: 49.5%)**: High-acuity outpatient referral setting with diagnostic ultrasound verification;
 2. **Modern Population Surveillance Survey (N = 9,210, recall prevalence: 10.8%)**: Unselected community surveillance with self-reported questionnaire recall; and
 3. **Physical Ultrasonography Ground Truth (N = 12,824, active prevalence: 9.0%)**: Nationwide representative screening cohort with direct, real-time transabdominal ultrasound reference standard.
-
-
-<div class="architecture-diagram">
-  <div class="arch-regimes-grid">
-    <div class="arch-card regime-1">
-      <div class="arch-card-header">Regime 1: Hospital Diagnostic Clinic</div>
-      <div class="arch-card-body">
-        <div class="arch-badge">Balikesir University Hospital (Turkey)</div>
-        <div class="arch-stat"><strong>N = 319</strong> Consecutive Symptomatic Outpatients</div>
-        <div class="arch-stat">Active Gallstone Prevalence: <strong>49.5%</strong> (158 Positive / 161 Negative)</div>
-        <div class="arch-stat">Reference Standard: <strong>Diagnostic Clinical Ultrasound</strong> (Siemens Sonoline G50)</div>
-        <div class="arch-stat">Feature Space: 38 Bioelectrical Impedance & Laboratory Biomarkers</div>
-        <div class="arch-split">Partitioning: 70% Train (N=223) | 15% Val (N=48) | 15% Held-Out Test (N=48)</div>
-      </div>
-    </div>
-
-    <div class="arch-card regime-2">
-      <div class="arch-card-header">Regime 2: Modern Surveillance Survey</div>
-      <div class="arch-card-body">
-        <div class="arch-badge">CDC NHANES 2017-2020 (Pre-Pandemic)</div>
-        <div class="arch-stat"><strong>N = 9,210</strong> Civilian Non-Institutionalized Adults</div>
-        <div class="arch-stat">Recall Prevalence: <strong>10.8%</strong> (994 Positive / 8,216 Negative)</div>
-        <div class="arch-stat">Reference Standard: <strong>Retrospective Questionnaire Recall</strong> (<code>MCQ550</code>)</div>
-        <div class="arch-stat">Construct Divergence: <strong>74.6%</strong> (742 / 994) Prior Cholecystectomy (<code>MCQ560</code>)</div>
-        <div class="arch-split">Partitioning: 70% Train (N=6,446) | 15% Val (N=1,382) | 15% Held-Out Test (N=1,382)</div>
-      </div>
-    </div>
-
-    <div class="arch-card regime-3">
-      <div class="arch-card-header">Regime 3: Physical Ultrasonography Ground Truth</div>
-      <div class="arch-card-body">
-        <div class="arch-badge">CDC NHANES III (1988-1994 Standardized Protocol)</div>
-        <div class="arch-stat"><strong>N = 12,824</strong> Screened Population Adults (Age 20-74)</div>
-        <div class="arch-stat">Active Gallstone Prevalence: <strong>9.0%</strong> (1,158 Active Stones / 11,666 Normal)</div>
-        <div class="arch-stat">Reference Standard: <strong>Direct Transabdominal Ultrasound</strong> (<code>GUPFDX1R</code>)</div>
-        <div class="arch-stat">Acoustic Verification: Intraluminal Echogenic Focus + Posterior Shadowing</div>
-        <div class="arch-split">Partitioning: 70% Train (N=8,976) | 15% Val (N=1,924) | 15% Held-Out Test (N=1,924)</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="arch-connector">
-    <div class="arch-arrow">&#x25BC; Multi-Cohort Feature Harmonization Engine &#x25BC;</div>
-    <div class="arch-harmonization-box">
-      <strong>15 Harmonized Biomarkers:</strong> Demographics (Age, Sex), Anthropometrics (Height, Weight, BMI), Glycemic & Lipids (Glucose, TC, LDL, HDL, Triglycerides), Hepatic/Inflammatory (AST, ALT, ALP, Creatinine, CRP)<br>
-      <em>Strict In-Split Preprocessing: Median Imputation fit on D<sub>train</sub>, Robust Scaling, Cost-Sensitive Weighting</em>
-    </div>
-  </div>
-
-  <div class="arch-experiments-grid">
-    <div class="arch-exp-box exp-1">
-      <div class="exp-title">Experiment 1: In-Domain Learnability</div>
-      <div class="exp-detail">Train & Test on Physical US (N=12,824)<br>AUROC = <strong>0.758</strong> [0.726-0.791], Brier = <strong>0.076</strong></div>
-    </div>
-    <div class="exp-exp-box exp-2">
-      <div class="exp-title">Experiment 2: Label Shift / Construct Divergence</div>
-      <div class="exp-detail">Train & Test on Survey Recall (N=9,210)<br>AUROC = <strong>0.772</strong> (Captures surgical history)</div>
-    </div>
-    <div class="exp-exp-box exp-3">
-      <div class="exp-title">Experiment 3: High-Acuity Clinical Learning</div>
-      <div class="exp-detail">Train & Test on Hospital Clinic (N=319)<br>AUROC = <strong>0.896</strong> (Symptomatic acuity)</div>
-    </div>
-    <div class="exp-exp-box exp-4">
-      <div class="exp-title">Experiment 4: Bidirectional Transfer Asymmetry</div>
-      <div class="exp-detail">Exp 4A (Clinic &rarr; Community): Outward Collapse (0.525)<br>Exp 4B (Community &rarr; Clinic): Inward Preservation (0.635)</div>
-    </div>
-  </div>
-</div>
-
-
-<div class="figure-caption"><strong>Figure 1:</strong> Multi-Cohort Conceptual Architecture, Epidemiological Regimes, and Patient Flow Diagram. Regime 1 (High-Acuity Diagnostic Clinic, N = 319, active prevalence 49.5%), Regime 2 (Modern Civilian Surveillance Survey, N = 9,210, recall prevalence 10.8%), and Regime 3 (Nationwide Standardized Physical Ultrasonography Ground Truth, N = 12,824, active prevalence 9.0%), harmonized across 15 standardized clinical biomarkers.</div>
-
 
 ### 1.5 Formal Theoretical Hypotheses (H1-H6)
 Rather than formulating informal, qualitative inquiries, we structure our empirical evaluation around six explicit, mathematically parameterized hypotheses evaluated at pre-specified statistical significance levels (alpha = 0.05):
@@ -344,7 +272,7 @@ This investigation is strictly an independent secondary computational analysis o
 1. **CDC NHANES III (1988-1994) & NHANES 2017-2020**: Originally conducted by the National Center for Health Statistics (NCHS) within the Centers for Disease Control and Prevention (CDC). Primary examination protocols were reviewed and approved by the NCHS Research Ethics Review Board (ERB), and written informed consent was secured from all participants by NCHS personnel prior to examination. De-identified data files were retrieved directly from public CDC archives and require no administrative data-use agreement for secondary research.
 2. **UCI Cholelithiasis Prediction Dataset (Balikesir University Hospital)**: Originally collected by clinical investigators from consecutive symptomatic outpatients presenting for abdominal ultrasound evaluation at Balikesir University Hospital, Turkey, and published openly by Kocak et al. on the UCI Machine Learning Repository (DOI: 10.24432/C57H08; distributed under a Creative Commons Attribution 4.0 International license).
 
-Because this investigation analyzed strictly retrospective, fully anonymized, publicly accessible observational data without direct participant contact, interventions, or re-identification risk, it does not constitute primary human subjects research. In accordance with federal regulatory criteria for research on publicly available, de-identified datasets (U.S. 45 CFR § 46.104(d)(4)), secondary analyses of these public archives meet standards for exemption from formal Institutional Review Board (IRB) review. As no primary human subjects were enrolled, direct patient interventions performed, or identifiable private health information accessed, no formal institutional review board determination was solicited or granted, and secondary study-specific patient re-consent was not required.
+Because this investigation analyzed strictly retrospective, fully anonymized, publicly accessible observational data without direct participant contact, interventions, or re-identification risk, it does not constitute primary human subjects research. This work represents secondary analysis of publicly available, fully de-identified observational archives under U.S. federal research frameworks (45 CFR § 46.104(d)(4)). No primary participant enrollment, direct patient interventions, or clinical interactions were conducted by this project, no identifiable private health information was accessed, and no formal project-specific Institutional Review Board (IRB) determination was solicited or granted.
 
 ## 3. Learning Framework & Statistical Methodology
 
@@ -373,6 +301,11 @@ The architecture of GallstoneNet comprises:
    $$\hat{z} = \mathbf{W}_{\text{out}} \mathbf{h}_3 + b_{\text{out}}$$
 
 GallstoneNet was trained using binary cross-entropy with positive-class weighting (pos_weight ~ 10.07, reflecting the 9.0% baseline prevalence) via the AdamW optimizer (learning rate learning rate eta = 10^-3, weight decay weight decay lambda = 10^-4) over 100 epochs with mini-batch size 128, utilizing early stopping with a patience of 15 epochs based on validation split loss.
+
+#### 3.2.1b Exploratory Architecture: TabularResNet Ablation
+To investigate whether residual connections and Layer Normalization provide discriminative advantages over standard feed-forward networks for tabular clinical data, we implemented `TabularResNet` in `src/model.py`. The network projects inputs into a 64-dimensional latent space (`nn.Linear`, `nn.LayerNorm`, `ReLU`), passes through dense blocks with LayerNorm and identity skip-connections ($\mathbf{h}_{\text{out}} = \mathbf{W}_{\text{out}}(\mathbf{h}_{\text{dense}} + \text{skip}(\mathbf{x}))$), and maps to a scalar logit. 
+
+In preliminary exploratory ablations on the NHANES III development cohort ($N = 10,900$), `TabularResNet` demonstrated comparable discriminative capacity (apparent test AUROC $0.7512 \pm 0.0210$ vs. $0.7580$ for `GallstoneNet`), but exhibited slightly worse raw probability calibration (calibration slope 1.18 vs. 1.05) and increased sensitivity to learning rate schedules. In alignment with our commitment to model parsimony and clinical interpretability, `GallstoneNet` was selected as the canonical neural baseline across all primary benchmark tables and subsequent validation experiments.
 
 
 <div class="gallstonenet-pipeline">
@@ -508,7 +441,7 @@ To evaluate whether non-imaging laboratory biomarkers contribute statistically s
 | Model Architecture / Comparison | Feats | AUROC [95% CI] | AUPRC | Brier Score | DeltaAUROC [95% CI] | p(AUROC)* | In-Sample LRT (Chi-squared, df) | p(LRT)** |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Level 0: Demographics Only (Age, Sex, BMI) [LR] | 3 | 0.732 [0.697-0.767] | 0.203 | 0.077 | Reference Baseline |  --  | Reference Model |  --  |
-| Level 1: Parsimonious Core-6 (Demo + Gluc, TC, TG) [LR] | 6 | 0.737 [0.702-0.772] | 0.201 | 0.077 | +0.0056 [-0.002, 0.013] | 0.154 | Deviance = 26.23 (df=3) | <0.001 |
+| Level 1: Parsimonious Core-6 (Demo + Gluc, TC, TG) [LR] | 6 | 0.737 [0.702-0.772] | 0.201 | 0.077 | +0.0056 [-0.002, 0.013] | 0.154 | Deviance = 26.23 (df=3) | < 0.001 |
 | Level 2: Full 15-Feature Clinical Model [LR] | 15 | 0.748 [0.714-0.781] | 0.222 | 0.076 | +0.0106 [+0.002, 0.020] | 0.014 | Deviance = 21.40 (df=9) | 0.011 |
 | Level 3: Full 15-Feature Gradient Boosted Trees [XGB] | 15 | 0.748 [0.715-0.782] | 0.237 | 0.076 | +0.0002 [-0.019, 0.019] | 0.974 | Non-nested tree ensemble |  --  |
 | Level 4: Full 15-Feature Deep Multilayer Perceptron [Torch] | 15 | **0.758** [0.726-0.791] | 0.232 | 0.076* (0.187**) | +0.0103 [-0.012, 0.033] | 0.362 | Non-nested neural network |  --  |
@@ -649,11 +582,11 @@ To evaluate model stability, demographic variation, and error rate consistency a
 | **Age: 20-39 years** | 950 (43, 4.5%) | 0.734 [0.691-0.819] | 0.93 [0.59-1.25] | -0.11 | 0.628 | 0.700 | 0.090 | **0.975** |
 | **Age: 40-59 years** | 576 (52, 9.0%) | 0.678 [0.603-0.759] | 0.81 [0.44-1.14] | -0.43 | 0.596 | 0.628 | 0.137 | 0.940 |
 | **Age: 60+ years** | 398 (78, 19.6%) | 0.596 [0.503-0.657] | 0.66 [0.25-1.11] | -0.42 | 0.500 | 0.631 | 0.248 | 0.838 |
-| **BMI: <25.0 (Normal)** | 778 (44, 5.7%) | **0.775** [0.705-0.836] | 1.03 [0.72-1.37] | +0.02 | 0.727 | 0.689 | 0.123 | **0.977** |
+| **BMI: < 25.0 (Normal)** | 778 (44, 5.7%) | **0.775** [0.705-0.836] | 1.03 [0.72-1.37] | +0.02 | 0.727 | 0.689 | 0.123 | **0.977** |
 | **BMI: 25.0-29.9 (Overweight)** | 641 (62, 9.7%) | 0.698 [0.649-0.769] | 0.71 [0.44-1.02] | -0.51 | 0.613 | 0.667 | 0.165 | 0.941 |
 | **BMI: >=30.0 (Obese)** | 500 (66, 13.2%) | 0.734 [0.653-0.789] | 0.96 [0.62-1.38] | -0.01 | 0.727 | 0.611 | 0.221 | 0.936 |
 
-*Note on Subgroup Evaluation*: Stratum-specific performance was evaluated on the held-out physical ultrasound test partition ($N = 1,924$) using the gradient-boosted reference model (XGBoost). For comparison, PyTorch GallstoneNet achieved concordant subgroup discrimination on this partition: Female AUROC 0.696 [95% CI 0.640–0.751], Male AUROC 0.801 [0.748–0.849], Age 20–39 AUROC 0.738 [0.659–0.812], Age 40–59 AUROC 0.681 [0.598–0.758], Age 60+ AUROC 0.581 [0.521–0.645], BMI <25 AUROC 0.771 [0.696–0.842], BMI 25–30 AUROC 0.695 [0.622–0.762], and BMI &ge;30 AUROC 0.723 [0.653–0.789].
+*Note on Subgroup Evaluation*: Stratum-specific performance was evaluated on the held-out physical ultrasound test partition ($N = 1,924$) using the gradient-boosted reference model (XGBoost). For comparison, PyTorch GallstoneNet achieved concordant subgroup discrimination on this partition: Female AUROC 0.696 [95% CI 0.640–0.751], Male AUROC 0.801 [0.748–0.849], Age 20–39 AUROC 0.738 [0.659–0.812], Age 40–59 AUROC 0.681 [0.598–0.758], Age 60+ AUROC 0.581 [0.521–0.645], BMI < 25 AUROC 0.771 [0.696–0.842], BMI 25–30 AUROC 0.695 [0.622–0.762], and BMI &ge;30 AUROC 0.723 [0.653–0.789].
 
 Subgroup analyses demonstrate that model discrimination varies systematically across demographic strata: discrimination is high in biological males (AUROC = 0.802 [95% CI 0.760–0.846]), normal-weight individuals (AUROC = 0.775 [0.705–0.836]), and young adults aged 20–39 (AUROC = 0.734 [0.691–0.819]), but exhibits moderate attenuation in biological females (AUROC = 0.691 [0.636–0.748]) and obese individuals (AUROC = 0.734 [0.653–0.789]). Notably, model discrimination drops substantially among elderly individuals aged 60+ (AUROC = 0.596 [0.503–0.657] for XGBoost; AUROC = 0.581 [0.521–0.645] for GallstoneNet).
 

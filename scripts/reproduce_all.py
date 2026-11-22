@@ -1,4 +1,4 @@
-﻿"""
+"""
 scripts/reproduce_all.py â€” Unified Master Scientific Reproducibility Pipeline.
 
 Single canonical entrypoint to regenerate every benchmark, statistical test, table,
@@ -96,7 +96,7 @@ def main():
         step_figures()
 
     if args.benchmark or args.all:
-        step_benchmarks(run_cv=args.cv, n_folds=args.folds)
+        step_benchmarks(run_cv=(args.cv or args.all), n_folds=args.folds)
     elif args.cv:
         step_benchmarks(run_cv=True, n_folds=args.folds)
 

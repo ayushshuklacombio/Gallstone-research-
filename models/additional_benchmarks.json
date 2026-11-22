@@ -1,136 +1,257 @@
 {
   "model_comparison": {
-    "gallstonenet_auc": 0.746276571075726,
-    "super_ensemble_auc": 0.7514138230615763,
-    "auc_difference": -0.005137251985850282,
-    "ci_lower": -0.021676696912003354,
-    "ci_upper": 0.011908689815815393,
-    "p_value": 0.538
+    "gallstonenet_auc": 0.7428,
+    "super_ensemble_auc": 0.7497,
+    "auc_difference": -0.0069,
+    "ci_lower": -0.0194,
+    "ci_upper": 0.0064,
+    "p_value": 0.358
   },
   "subgroups": [
     {
       "Subgroup": "Sex: Female",
+      "Model": "GallstoneNet",
       "N (Stones)": "972 (107)",
       "Prevalence": "11.0%",
-      "AUROC": "0.696",
-      "AUROC_95CI": "0.636-0.748",
-      "Sensitivity": "0.664",
-      "Specificity": "0.630",
-      "Brier": "0.220"
+      "AUROC": "0.682",
+      "AUROC_95CI": "0.623-0.734",
+      "Sensitivity": "1.000",
+      "Specificity": "0.000",
+      "Brier": "0.245"
     },
     {
       "Subgroup": "Sex: Male",
+      "Model": "GallstoneNet",
       "N (Stones)": "952 (66)",
       "Prevalence": "6.9%",
       "AUROC": "0.804",
-      "AUROC_95CI": "0.760-0.846",
-      "Sensitivity": "0.576",
-      "Specificity": "0.800",
-      "Brier": "0.131"
+      "AUROC_95CI": "0.757-0.843",
+      "Sensitivity": "1.000",
+      "Specificity": "0.073",
+      "Brier": "0.151"
     },
     {
       "Subgroup": "Age: 20-39",
+      "Model": "GallstoneNet",
       "N (Stones)": "950 (43)",
       "Prevalence": "4.5%",
-      "AUROC": "0.758",
-      "AUROC_95CI": "0.691-0.819",
-      "Sensitivity": "0.256",
-      "Specificity": "0.935",
-      "Brier": "0.089"
+      "AUROC": "0.760",
+      "AUROC_95CI": "0.702-0.817",
+      "Sensitivity": "1.000",
+      "Specificity": "0.072",
+      "Brier": "0.117"
     },
     {
       "Subgroup": "Age: 40-59",
+      "Model": "GallstoneNet",
       "N (Stones)": "576 (52)",
       "Prevalence": "9.0%",
-      "AUROC": "0.684",
-      "AUROC_95CI": "0.603-0.759",
-      "Sensitivity": "0.577",
-      "Specificity": "0.693",
-      "Brier": "0.195"
+      "AUROC": "0.668",
+      "AUROC_95CI": "0.585-0.751",
+      "Sensitivity": "1.000",
+      "Specificity": "0.000",
+      "Brier": "0.231"
     },
     {
       "Subgroup": "Age: 60+",
+      "Model": "GallstoneNet",
       "N (Stones)": "398 (78)",
       "Prevalence": "19.6%",
-      "AUROC": "0.581",
-      "AUROC_95CI": "0.503-0.657",
-      "Sensitivity": "0.872",
-      "Specificity": "0.134",
-      "Brier": "0.356"
+      "AUROC": "0.579",
+      "AUROC_95CI": "0.505-0.654",
+      "Sensitivity": "1.000",
+      "Specificity": "0.000",
+      "Brier": "0.346"
     },
     {
       "Subgroup": "BMI: <25 (Normal)",
+      "Model": "GallstoneNet",
       "N (Stones)": "778 (44)",
       "Prevalence": "5.7%",
-      "AUROC": "0.774",
-      "AUROC_95CI": "0.705-0.836",
-      "Sensitivity": "0.432",
-      "Specificity": "0.857",
-      "Brier": "0.119"
+      "AUROC": "0.768",
+      "AUROC_95CI": "0.705-0.824",
+      "Sensitivity": "1.000",
+      "Specificity": "0.074",
+      "Brier": "0.147"
     },
     {
       "Subgroup": "BMI: 25-30 (Overweight)",
+      "Model": "GallstoneNet",
       "N (Stones)": "641 (62)",
       "Prevalence": "9.7%",
-      "AUROC": "0.709",
-      "AUROC_95CI": "0.649-0.769",
-      "Sensitivity": "0.597",
-      "Specificity": "0.670",
-      "Brier": "0.193"
+      "AUROC": "0.711",
+      "AUROC_95CI": "0.643-0.772",
+      "Sensitivity": "1.000",
+      "Specificity": "0.016",
+      "Brier": "0.205"
     },
     {
       "Subgroup": "BMI: >=30 (Obese)",
+      "Model": "GallstoneNet",
       "N (Stones)": "500 (66)",
       "Prevalence": "13.2%",
-      "AUROC": "0.723",
-      "AUROC_95CI": "0.653-0.789",
-      "Sensitivity": "0.788",
-      "Specificity": "0.541",
-      "Brier": "0.242"
+      "AUROC": "0.708",
+      "AUROC_95CI": "0.643-0.770",
+      "Sensitivity": "1.000",
+      "Specificity": "0.005",
+      "Brier": "0.270"
+    }
+  ],
+  "subgroups_xgb_reference": [
+    {
+      "Subgroup": "Sex: Female",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "972 (107)",
+      "Prevalence": "11.0%",
+      "AUROC": "0.688",
+      "AUROC_95CI": "0.630-0.741",
+      "Calib_Slope": "0.78",
+      "Calib_Intercept": "-2.04",
+      "Sensitivity": "0.981",
+      "Specificity": "0.038",
+      "PPV": "0.112",
+      "NPV": "0.943"
+    },
+    {
+      "Subgroup": "Sex: Male",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "952 (66)",
+      "Prevalence": "6.9%",
+      "AUROC": "0.792",
+      "AUROC_95CI": "0.745-0.835",
+      "Calib_Slope": "0.89",
+      "Calib_Intercept": "-2.07",
+      "Sensitivity": "0.985",
+      "Specificity": "0.099",
+      "PPV": "0.075",
+      "NPV": "0.989"
+    },
+    {
+      "Subgroup": "Age: 20-39",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "950 (43)",
+      "Prevalence": "4.5%",
+      "AUROC": "0.728",
+      "AUROC_95CI": "0.653-0.800",
+      "Calib_Slope": "0.87",
+      "Calib_Intercept": "-2.11",
+      "Sensitivity": "1.000",
+      "Specificity": "0.018",
+      "PPV": "0.046",
+      "NPV": "1.000"
+    },
+    {
+      "Subgroup": "Age: 40-59",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "576 (52)",
+      "Prevalence": "9.0%",
+      "AUROC": "0.669",
+      "AUROC_95CI": "0.588-0.748",
+      "Calib_Slope": "0.76",
+      "Calib_Intercept": "-2.13",
+      "Sensitivity": "1.000",
+      "Specificity": "0.011",
+      "PPV": "0.091",
+      "NPV": "1.000"
+    },
+    {
+      "Subgroup": "Age: 60+",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "398 (78)",
+      "Prevalence": "19.6%",
+      "AUROC": "0.556",
+      "AUROC_95CI": "0.486-0.624",
+      "Calib_Slope": "0.45",
+      "Calib_Intercept": "-1.69",
+      "Sensitivity": "1.000",
+      "Specificity": "0.000",
+      "PPV": "0.196",
+      "NPV": "0.000"
+    },
+    {
+      "Subgroup": "BMI: <25 (Normal)",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "778 (44)",
+      "Prevalence": "5.7%",
+      "AUROC": "0.759",
+      "AUROC_95CI": "0.684-0.824",
+      "Calib_Slope": "0.89",
+      "Calib_Intercept": "-2.20",
+      "Sensitivity": "1.000",
+      "Specificity": "0.045",
+      "PPV": "0.059",
+      "NPV": "1.000"
+    },
+    {
+      "Subgroup": "BMI: 25-30 (Overweight)",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "641 (62)",
+      "Prevalence": "9.7%",
+      "AUROC": "0.703",
+      "AUROC_95CI": "0.643-0.762",
+      "Calib_Slope": "0.71",
+      "Calib_Intercept": "-2.03",
+      "Sensitivity": "1.000",
+      "Specificity": "0.119",
+      "PPV": "0.108",
+      "NPV": "1.000"
+    },
+    {
+      "Subgroup": "BMI: >=30 (Obese)",
+      "Model": "XGBoost Reference",
+      "N (Stones)": "500 (66)",
+      "Prevalence": "13.2%",
+      "AUROC": "0.718",
+      "AUROC_95CI": "0.648-0.779",
+      "Calib_Slope": "0.83",
+      "Calib_Intercept": "-1.96",
+      "Sensitivity": "0.939",
+      "Specificity": "0.127",
+      "PPV": "0.141",
+      "NPV": "0.932"
     }
   ],
   "sensitivity_analyses": [
     {
-      "Model Configuration": "Full Baseline Model (All 15 Features, Gradient-Boosted)",
+      "Model Configuration": "Baseline (All 15 Features)",
       "Num Features": 15,
-      "AUROC": "0.749",
-      "AUPRC": "0.221",
-      "Brier": "0.076",
-      "Note": "Evaluated with standard log-loss objective; Brier 0.076 reflects probability anchoring to 9.0% empirical population prevalence."
+      "AUROC": "0.748",
+      "AUPRC": "0.237",
+      "Brier": "0.076"
     },
     {
       "Model Configuration": "Sensitivity A: Exclude CRP",
       "Num Features": 14,
-      "AUROC": "0.748",
-      "AUPRC": "0.221",
+      "AUROC": "0.745",
+      "AUPRC": "0.223",
       "Brier": "0.076"
     },
     {
       "Model Configuration": "Sensitivity B: Exclude Liver Enzymes (AST, ALT, ALP)",
       "Num Features": 12,
-      "AUROC": "0.746",
-      "AUPRC": "0.240",
+      "AUROC": "0.744",
+      "AUPRC": "0.235",
       "Brier": "0.076"
     },
     {
       "Model Configuration": "Sensitivity C: Exclude Demographics (Age, Sex)",
       "Num Features": 13,
-      "AUROC": "0.680",
-      "AUPRC": "0.188",
-      "Brier": "0.078"
+      "AUROC": "0.674",
+      "AUPRC": "0.183",
+      "Brier": "0.079"
     },
     {
       "Model Configuration": "Sensitivity D: Exclude LDL (High Missingness)",
       "Num Features": 14,
-      "AUROC": "0.747",
-      "AUPRC": "0.230",
+      "AUROC": "0.746",
+      "AUPRC": "0.228",
       "Brier": "0.076"
     },
     {
       "Model Configuration": "Sensitivity E: Core Biomarkers Only (Age, Sex, BMI, Glucose, Chol, Trig)",
       "Num Features": 6,
-      "AUROC": "0.743",
-      "AUPRC": "0.226",
+      "AUROC": "0.742",
+      "AUPRC": "0.224",
       "Brier": "0.076"
     }
   ],
@@ -138,32 +259,32 @@
     {
       "Feature Domain": "Demographics Only (Age, Sex)",
       "Features (k)": 2,
-      "AUROC": "0.708",
+      "AUROC": "0.707",
       "AUPRC": "0.170"
     },
     {
       "Feature Domain": "Metabolic Only (BMI, Glucose, Chol, LDL, HDL, Trig)",
       "Features (k)": 6,
-      "AUROC": "0.654",
-      "AUPRC": "0.155"
+      "AUROC": "0.653",
+      "AUPRC": "0.158"
     },
     {
       "Feature Domain": "Laboratory/Liver Only (AST, ALT, ALP, Creat, CRP)",
       "Features (k)": 5,
       "AUROC": "0.631",
-      "AUPRC": "0.162"
+      "AUPRC": "0.165"
     },
     {
       "Feature Domain": "Demographics + Metabolic",
       "Features (k)": 8,
-      "AUROC": "0.741",
-      "AUPRC": "0.215"
+      "AUROC": "0.744",
+      "AUPRC": "0.221"
     },
     {
       "Feature Domain": "Full Harmonized Model (15 Features)",
       "Features (k)": 15,
-      "AUROC": "0.749",
-      "AUPRC": "0.235"
+      "AUROC": "0.752",
+      "AUPRC": "0.228"
     }
   ]
 }

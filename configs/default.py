@@ -89,7 +89,7 @@ LIGHTGBM_CONFIG = {
 
 # Random Forest Hyperparameters
 RANDOM_FOREST_CONFIG = {
-    "n_estimators": 1000,
+    "n_estimators": 500,
     "class_weight": "balanced",
     "random_state": 42,
     "n_jobs": -1,

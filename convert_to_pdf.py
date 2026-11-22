@@ -182,7 +182,7 @@ def convert_md_to_pdf(md_path, pdf_path):
     css = """
     @page {
         size: letter;
-        margin: 1in;
+        margin: 0.75in;
     }
     * {
         box-sizing: border-box;
@@ -190,8 +190,8 @@ def convert_md_to_pdf(md_path, pdf_path):
 
     body {
         font-family: 'Times New Roman', 'Cambria', 'Georgia', serif;
-        font-size: 14pt;
-        line-height: 1.45;
+        font-size: 10.5pt;
+        line-height: 1.4;
         color: #1a1a1a;
         max-width: 100%;
         text-align: justify;
@@ -199,43 +199,43 @@ def convert_md_to_pdf(md_path, pdf_path):
         -webkit-hyphens: none !important;
     }
 
-    /* ── Typography & Headings (Body 14pt, Subheadings 16pt) ── */
+    /* ── Typography & Headings ── */
     h1 {
-        font-size: 22pt;
+        font-size: 19pt;
         font-weight: 700;
         text-align: center;
-        margin: 0 0 16pt 0;
-        line-height: 1.28;
+        margin: 0 0 12pt 0;
+        line-height: 1.25;
         color: #0b2545;
         page-break-after: avoid !important;
         break-after: avoid !important;
     }
     h2 {
-        font-size: 16pt !important;
+        font-size: 13pt !important;
         font-weight: 700;
-        margin-top: 24pt;
-        margin-bottom: 8pt;
+        margin-top: 16pt;
+        margin-bottom: 6pt;
         color: #0b2545;
-        border-bottom: 1.5pt solid #0b2545;
-        padding-bottom: 4pt;
+        border-bottom: 1.2pt solid #0b2545;
+        padding-bottom: 3pt;
         page-break-after: avoid !important;
         break-after: avoid !important;
     }
     h3 {
-        font-size: 16pt !important;
+        font-size: 11.5pt !important;
         font-weight: 700;
-        margin-top: 18pt;
-        margin-bottom: 6pt;
+        margin-top: 12pt;
+        margin-bottom: 4pt;
         color: #133c55;
         page-break-after: avoid !important;
         break-after: avoid !important;
     }
     h4 {
-        font-size: 16pt !important;
+        font-size: 10.5pt !important;
         font-weight: 600;
         font-style: italic;
-        margin-top: 14pt;
-        margin-bottom: 4pt;
+        margin-top: 10pt;
+        margin-bottom: 3pt;
         color: #1b3a4b;
         page-break-after: avoid !important;
         break-after: avoid !important;
@@ -243,19 +243,19 @@ def convert_md_to_pdf(md_path, pdf_path):
 
     p {
         margin-top: 0;
-        margin-bottom: 7.5pt;
-        font-size: 14pt;
+        margin-bottom: 5.5pt;
+        font-size: 10.5pt;
         orphans: 3;
         widows: 3;
     }
 
     blockquote {
-        margin: 12pt 16pt;
-        padding: 9pt 14pt;
-        border-left: 3.5pt solid #133c55;
+        margin: 10pt 14pt;
+        padding: 7pt 12pt;
+        border-left: 3pt solid #133c55;
         background: #f4f7fa;
         font-style: italic;
-        font-size: 13.5pt;
+        font-size: 10pt;
         color: #2c3e50;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
