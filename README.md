@@ -7,6 +7,8 @@
 [![TRIPOD+AI Informed](https://img.shields.io/badge/Reporting-TRIPOD%2BAI%20Informed-success.svg)](https://www.tripod-statement.org/)
 [![Preprint](https://img.shields.io/badge/Manuscript-Unpublished%20Research%20Manuscript-blue.svg)](PAPER.pdf)
 
+**Author:** **Ayush Shukla** · 📧 [ayushshuklaivyleague@gmail.com](mailto:ayushshuklaivyleague@gmail.com) | 🆔 **ORCID:** [0009-0003-8207-4226](https://orcid.org/0009-0003-8207-4226)
+
 An open, reproducible machine learning benchmark investigating whether routinely collected non-imaging clinical biomarkers can detect active gallbladder stone disease (cholelithiasis), and how well models survive distribution shifts across populations, clinical acuity levels, and label-generating mechanisms.
 
 ---
